@@ -92,7 +92,7 @@ export default function CodeExample() {
       <Badge>Developer-first</Badge>
       <h2
         id="code-example-title"
-        className="mt-2 inline-block bg-gradient-to-br from-gray-900 to-gray-800 bg-clip-text py-2 text-4xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-6xl dark:from-gray-50 dark:to-gray-300"
+        className="mt-2 inline-block bg-linear-to-br from-gray-900 to-gray-800 bg-clip-text py-2 text-4xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-6xl dark:from-gray-50 dark:to-gray-300"
       >
         Built by developers, <br /> for developers
       </h2>
@@ -101,16 +101,9 @@ export default function CodeExample() {
         any field, no matter how nested it may be.
       </p>
       <CodeExampleTabs
-        tab1={
-          <Code code={code} lang="sql" copy={false} className="h-[31rem]" />
-        }
+        tab1={<Code code={code} lang="sql" copy={false} className="h-124" />}
         tab2={
-          <Code
-            code={code2}
-            lang="javascript"
-            copy={false}
-            className="h-[31rem]"
-          />
+          <Code code={code2} lang="javascript" copy={false} className="h-124" />
         }
       />
       <dl className="mt-24 grid grid-cols-4 gap-10">
@@ -119,7 +112,7 @@ export default function CodeExample() {
             key={item.name}
             className="col-span-full sm:col-span-2 lg:col-span-1"
           >
-            <div className="w-fit rounded-lg p-2 shadow-md shadow-indigo-400/30 ring-1 ring-black/5 dark:shadow-indigo-600/30 dark:ring-white/5">
+            <div className="w-fit rounded-lg p-2 shadow-md ring-1 shadow-indigo-400/30 ring-black/5 dark:shadow-indigo-600/30 dark:ring-white/5">
               <item.icon
                 aria-hidden="true"
                 className="size-6 text-indigo-600 dark:text-indigo-400"

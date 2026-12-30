@@ -1,17 +1,14 @@
-import { useCallback, useEffect, useState } from "react"
+import { useSyncExternalStore } from "react"
+
+function subscribe(onScroll: () => void) {
+  window.addEventListener("scroll", onScroll)
+  return () => window.removeEventListener("scroll", onScroll)
+}
 
 export default function useScroll(threshold: number) {
-  const [scrolled, setScrolled] = useState(false)
-
-  const onScroll = useCallback(() => {
-    setScrolled(window.scrollY > threshold)
-  }, [threshold])
-
-  useEffect(() => {
-    window.addEventListener("scroll", onScroll)
-    onScroll()
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [onScroll])
-
-  return scrolled
+  return useSyncExternalStore(
+    subscribe,
+    () => window.scrollY > threshold,
+    () => false,
+  )
 }

@@ -3,16 +3,25 @@ import createGlobe from "cobe"
 import { FunctionComponent, useEffect, useRef } from "react"
 
 export const GlobalDatabase: FunctionComponent = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    let phi = 4.7
+    const container = containerRef.current!
+    // cobe v2 wraps the canvas in its own element, so the canvas is created
+    // here instead of being rendered (and owned) by React.
+    const canvas = document.createElement("canvas")
+    canvas.style.width = "1200px"
+    canvas.style.height = "1200px"
+    container.append(canvas)
 
-    const globe = createGlobe(canvasRef.current!, {
+    let phi = 4.7
+    let frame = 0
+
+    const globe = createGlobe(canvas, {
       devicePixelRatio: 2,
       width: 1200 * 2,
       height: 1200 * 2,
-      phi: 0,
+      phi,
       theta: -0.3,
       dark: 1,
       diffuse: 1.2,
@@ -28,14 +37,20 @@ export const GlobalDatabase: FunctionComponent = () => {
         // { location: [35.6895, 139.6917], size: 0.03 }, // Tokyo
         // { location: [28.7041, 77.1025], size: 0.03 }, // Delhi
       ],
-      onRender: (state: { phi?: number }) => {
-        state.phi = phi
-        phi += 0.0002
-      },
     })
 
+    // cobe v2 no longer runs its own render loop, so drive the rotation here.
+    const render = () => {
+      phi += 0.0002
+      globe.update({ phi })
+      frame = requestAnimationFrame(render)
+    }
+    frame = requestAnimationFrame(render)
+
     return () => {
+      cancelAnimationFrame(frame)
       globe.destroy()
+      container.replaceChildren()
     }
   }, [])
 
@@ -61,30 +76,30 @@ export const GlobalDatabase: FunctionComponent = () => {
         aria-labelledby="global-database-title"
         className="relative mx-auto mt-28 flex w-full max-w-6xl flex-col items-center justify-center overflow-hidden rounded-3xl bg-gray-950 pt-24 shadow-xl shadow-black/30 md:mt-40"
       >
-        <div className="absolute top-[17rem] size-[40rem] rounded-full bg-indigo-800 blur-3xl md:top-[20rem]" />
-        <div className="z-10 inline-block rounded-lg border border-indigo-400/20 bg-indigo-800/20 px-3 py-1.5 font-semibold uppercase leading-4 tracking-tight sm:text-sm">
-          <span className="bg-gradient-to-b from-indigo-200 to-indigo-400 bg-clip-text text-transparent">
+        <div className="absolute top-68 size-160 rounded-full bg-indigo-800 blur-3xl md:top-80" />
+        <div className="z-10 inline-block rounded-lg border border-indigo-400/20 bg-indigo-800/20 px-3 py-1.5 leading-4 font-semibold tracking-tight uppercase sm:text-sm sm:leading-5">
+          <span className="bg-linear-to-b from-indigo-200 to-indigo-400 bg-clip-text text-transparent">
             Made for the cloud
           </span>
         </div>
         <h2
           id="global-database-title"
-          className="z-10 mt-6 inline-block bg-gradient-to-b from-white to-indigo-100 bg-clip-text px-2 text-center text-5xl font-bold tracking-tighter text-transparent md:text-8xl"
+          className="z-10 mt-6 inline-block bg-linear-to-b from-white to-indigo-100 bg-clip-text px-2 text-center text-5xl font-bold tracking-tighter text-transparent md:text-8xl"
         >
           The global <br /> cloud database
         </h2>
-        <canvas
-          className="absolute top-[7.1rem] z-20 aspect-square size-full max-w-fit md:top-[12rem]"
-          ref={canvasRef}
+        <div
+          className="absolute top-[7.1rem] z-20 md:top-48"
+          ref={containerRef}
           style={{ width: 1200, height: 1200 }}
         />
-        <div className="z-20 -mt-32 h-[36rem] w-full overflow-hidden md:-mt-36">
-          <div className="absolute bottom-0 h-3/5 w-full bg-gradient-to-b from-transparent via-gray-950/95 to-gray-950" />
+        <div className="z-20 -mt-32 h-144 w-full overflow-hidden md:-mt-36">
+          <div className="absolute bottom-0 h-3/5 w-full bg-linear-to-b from-transparent via-gray-950/95 to-gray-950" />
           <div className="absolute inset-x-6 bottom-12 m-auto max-w-4xl md:top-2/3">
-            <div className="grid grid-cols-1 gap-x-10 gap-y-6 rounded-lg border border-white/[3%] bg-white/[1%] px-6 py-6 shadow-xl backdrop-blur md:grid-cols-3 md:p-8">
+            <div className="grid grid-cols-1 gap-x-10 gap-y-6 rounded-lg border border-white/3 bg-white/1 px-6 py-6 shadow-xl backdrop-blur md:grid-cols-3 md:p-8">
               {features.map((item) => (
                 <div key={item.name} className="flex flex-col gap-2">
-                  <h3 className="whitespace-nowrap bg-gradient-to-b from-indigo-300 to-indigo-500 bg-clip-text text-lg font-semibold text-transparent md:text-xl">
+                  <h3 className="bg-linear-to-b from-indigo-300 to-indigo-500 bg-clip-text text-lg font-semibold whitespace-nowrap text-transparent md:text-xl">
                     {item.name}
                   </h3>
                   <p className="text-sm leading-6 text-indigo-200/40">

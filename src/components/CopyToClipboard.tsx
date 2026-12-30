@@ -21,7 +21,7 @@ export default function CopyToClipboard({ code }: { code: string }) {
   return (
     <button
       onClick={copyToClipboard}
-      className="select-none rounded border border-white/10 bg-white/20 p-1.5 backdrop-blur-xl"
+      className="rounded-sm border border-white/10 bg-white/20 p-1.5 backdrop-blur-xl select-none"
     >
       {!copied ? (
         <RiFileCopy2Line aria-hidden="true" className="size-5 text-white" />

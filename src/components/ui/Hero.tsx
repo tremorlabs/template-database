@@ -11,20 +11,20 @@ export default function Hero() {
     >
       <h1
         id="hero-title"
-        className="inline-block animate-slide-up-fade bg-gradient-to-br from-gray-900 to-gray-800 bg-clip-text p-2 text-4xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-7xl dark:from-gray-50 dark:to-gray-300"
+        className="animate-slide-up-fade inline-block bg-linear-to-br from-gray-900 to-gray-800 bg-clip-text p-2 text-4xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-7xl dark:from-gray-50 dark:to-gray-300"
         style={{ animationDuration: "700ms" }}
       >
         The database for <br /> modern applications
       </h1>
       <p
-        className="mt-6 max-w-lg animate-slide-up-fade text-lg text-gray-700 dark:text-gray-400"
+        className="animate-slide-up-fade mt-6 max-w-lg text-lg text-gray-700 dark:text-gray-400"
         style={{ animationDuration: "900ms" }}
       >
         Database is a general purpose, relational database built for modern
         application developers and for the cloud era.
       </p>
       <div
-        className="mt-8 flex w-full animate-slide-up-fade flex-col justify-center gap-3 px-3 sm:flex-row"
+        className="animate-slide-up-fade mt-8 flex w-full flex-col justify-center gap-3 px-3 sm:flex-row"
         style={{ animationDuration: "1100ms" }}
       >
         <Button className="h-10 font-semibold">
@@ -33,7 +33,7 @@ export default function Hero() {
         <Button
           asChild
           variant="light"
-          className="group gap-x-2 bg-transparent font-semibold hover:bg-transparent dark:bg-transparent hover:dark:bg-transparent"
+          className="group gap-x-2 bg-transparent font-semibold hover:bg-transparent dark:bg-transparent dark:hover:bg-transparent"
         >
           <Link
             href="https://www.youtube.com/watch?v=QRZ_l7cVzzU"
@@ -51,12 +51,12 @@ export default function Hero() {
         </Button>
       </div>
       <div
-        className="relative mx-auto ml-3 mt-20 h-fit w-[40rem] max-w-6xl animate-slide-up-fade sm:ml-auto sm:w-full sm:px-2"
+        className="animate-slide-up-fade relative mx-auto mt-20 ml-3 h-fit w-160 max-w-6xl sm:ml-auto sm:w-full sm:px-2"
         style={{ animationDuration: "1400ms" }}
       >
         <HeroImage />
         <div
-          className="absolute inset-x-0 -bottom-20 -mx-10 h-2/4 bg-gradient-to-t from-white via-white to-transparent lg:h-1/4 dark:from-gray-950 dark:via-gray-950"
+          className="absolute inset-x-0 -bottom-20 -mx-10 h-2/4 bg-linear-to-t from-white via-white to-transparent lg:h-1/4 dark:from-gray-950 dark:via-gray-950"
           aria-hidden="true"
         />
       </div>

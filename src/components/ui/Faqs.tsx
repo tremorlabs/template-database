@@ -45,7 +45,7 @@ export function Faqs() {
         <div className="col-span-full sm:col-span-5">
           <h2
             id="faq-title"
-            className="inline-block scroll-my-24 bg-gradient-to-br from-gray-900 to-gray-800 bg-clip-text py-2 pr-2 text-2xl font-bold tracking-tighter text-transparent lg:text-3xl dark:from-gray-50 dark:to-gray-300"
+            className="inline-block scroll-my-24 bg-linear-to-br from-gray-900 to-gray-800 bg-clip-text py-2 pr-2 text-2xl font-bold tracking-tighter text-transparent lg:text-3xl dark:from-gray-50 dark:to-gray-300"
           >
             Frequently Asked Questions
           </h2>
@@ -67,7 +67,7 @@ export function Faqs() {
               <AccordionItem
                 value={item.question}
                 key={item.question}
-                className="py-3 first:pb-3 first:pt-0"
+                className="py-3 first:pt-0 first:pb-3"
               >
                 <AccordionTrigger>{item.question}</AccordionTrigger>
                 <AccordionContent className="text-gray-600 dark:text-gray-400">
