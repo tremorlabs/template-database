@@ -33,7 +33,7 @@ const navigation = {
 export default function Footer() {
   return (
     <footer id="footer">
-      <div className="mx-auto max-w-6xl px-3 pb-8 pt-16 sm:pt-24 lg:pt-32">
+      <div className="mx-auto max-w-6xl px-3 pt-16 pb-8 sm:pt-24 lg:pt-32">
         <div className="xl:grid xl:grid-cols-3 xl:gap-20">
           <div className="space-y-8">
             <DatabaseLogo className="w-32 sm:w-40" />
@@ -49,7 +49,7 @@ export default function Footer() {
           <div className="mt-16 grid grid-cols-1 gap-14 sm:gap-8 md:grid-cols-2 xl:col-span-2 xl:mt-0">
             <div className="grid grid-cols-2 gap-8">
               <div>
-                <h3 className="text-sm font-semibold leading-6 text-gray-900 dark:text-gray-50">
+                <h3 className="text-sm leading-6 font-semibold text-gray-900 dark:text-gray-50">
                   Product
                 </h3>
                 <ul
@@ -80,7 +80,7 @@ export default function Footer() {
                 </ul>
               </div>
               <div>
-                <h3 className="text-sm font-semibold leading-6 text-gray-900 dark:text-gray-50">
+                <h3 className="text-sm leading-6 font-semibold text-gray-900 dark:text-gray-50">
                   Resources
                 </h3>
                 <ul
@@ -113,7 +113,7 @@ export default function Footer() {
             </div>
             <div className="grid grid-cols-2 gap-8">
               <div>
-                <h3 className="text-sm font-semibold leading-6 text-gray-900 dark:text-gray-50">
+                <h3 className="text-sm leading-6 font-semibold text-gray-900 dark:text-gray-50">
                   Company
                 </h3>
                 <ul
@@ -144,7 +144,7 @@ export default function Footer() {
                 </ul>
               </div>
               <div>
-                <h3 className="text-sm font-semibold leading-6 text-gray-900 dark:text-gray-50">
+                <h3 className="text-sm leading-6 font-semibold text-gray-900 dark:text-gray-50">
                   Legal
                 </h3>
                 <ul
@@ -182,10 +182,10 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} Database, Inc. All rights
             reserved.
           </p>
-          <div className="rounded-full border border-gray-200 py-1 pl-1 pr-2 dark:border-gray-800">
+          <div className="rounded-full border border-gray-200 py-1 pr-2 pl-1 dark:border-gray-800">
             <div className="flex items-center gap-1.5">
               <div className="relative size-4 shrink-0">
-                <div className="absolute inset-[1px] rounded-full bg-emerald-500/20 dark:bg-emerald-600/20" />
+                <div className="absolute inset-px rounded-full bg-emerald-500/20 dark:bg-emerald-600/20" />
                 <div className="absolute inset-1 rounded-full bg-emerald-600 dark:bg-emerald-500" />
               </div>
               <span className="text-xs text-gray-700 dark:text-gray-50">

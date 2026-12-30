@@ -3,7 +3,7 @@ import { cx, focusRing } from "@/lib/utils"
 import * as RadioGroupPrimitives from "@radix-ui/react-radio-group"
 import { RiComputerLine, RiMoonLine, RiSunLine } from "@remixicon/react"
 import { useTheme } from "next-themes"
-import React, { useEffect, useState } from "react"
+import React, { useSyncExternalStore } from "react"
 
 // Based on Tremor Raw RadioGroup [v0.0.0]
 
@@ -32,7 +32,7 @@ const RadioGroupItem = React.forwardRef<
     <RadioGroupPrimitives.Item
       ref={forwardedRef}
       className={cx(
-        "group relative flex size-8 appearance-none items-center justify-center outline-none",
+        "group relative flex size-8 appearance-none items-center justify-center outline-hidden",
         className,
       )}
       {...props}
@@ -58,13 +58,16 @@ RadioGroupItem.displayName = "RadioGroupItem"
 
 export { RadioGroup, RadioGroupItem }
 
-const ThemeSwitch = () => {
-  const [mounted, setMounted] = useState(false)
-  const { theme, setTheme } = useTheme()
+const subscribeNoop = () => () => {}
 
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+const ThemeSwitch = () => {
+  // false on the server and during hydration, true once mounted on the client
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  )
+  const { theme, setTheme } = useTheme()
 
   if (!mounted) {
     return null

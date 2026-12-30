@@ -225,7 +225,7 @@ export default function Pricing() {
         }}
       >
         <Badge>Pricing</Badge>
-        <h1 className="mt-2 inline-block bg-gradient-to-br from-gray-900 to-gray-800 bg-clip-text py-2 text-4xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-6xl dark:from-gray-50 dark:to-gray-300">
+        <h1 className="mt-2 inline-block bg-linear-to-br from-gray-900 to-gray-800 bg-clip-text py-2 text-4xl font-bold tracking-tighter text-transparent sm:text-6xl md:text-6xl dark:from-gray-50 dark:to-gray-300">
           Our plans scale with you
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-gray-700 dark:text-gray-400">
@@ -236,7 +236,7 @@ export default function Pricing() {
       </section>
       <section
         id="pricing-overview"
-        className="mt-20 animate-slide-up-fade"
+        className="animate-slide-up-fade mt-20"
         aria-labelledby="pricing-overview"
         style={{
           animationDuration: "600ms",
@@ -296,7 +296,7 @@ export default function Pricing() {
                   {plan.name}
                 </h2>
                 <div className="mt-3 flex items-center gap-x-3">
-                  <span className="text-5xl font-semibold tabular-nums text-gray-900 dark:text-gray-50">
+                  <span className="text-5xl font-semibold text-gray-900 tabular-nums dark:text-gray-50">
                     {isVariablePrice(plan.price)
                       ? billingFrequency === "monthly"
                         ? plan.price.monthly
@@ -394,10 +394,10 @@ export default function Pricing() {
         <div className="mx-auto space-y-8 sm:max-w-md lg:hidden">
           {plans.map((plan) => (
             <div key={plan.name}>
-              <div className="rounded-xl bg-gray-400/5 p-6 ring-1 ring-inset ring-gray-200 dark:ring-gray-800">
+              <div className="rounded-xl bg-gray-400/5 p-6 ring-1 ring-gray-200 ring-inset dark:ring-gray-800">
                 <h2
                   id={plan.name}
-                  className="text-base font-semibold leading-6 text-gray-900 dark:text-gray-50"
+                  className="text-base leading-6 font-semibold text-gray-900 dark:text-gray-50"
                 >
                   {plan.name}
                 </h2>
@@ -471,7 +471,7 @@ export default function Pricing() {
                     scope="col"
                     className="border-b border-gray-100 bg-white pb-8 dark:border-gray-800 dark:bg-gray-950"
                   >
-                    <div className="font-semibold leading-7 text-gray-900 dark:text-gray-50">
+                    <div className="leading-7 font-semibold text-gray-900 dark:text-gray-50">
                       Compare prices
                     </div>
                     <div className="text-sm font-normal text-gray-600 dark:text-gray-400">
@@ -489,7 +489,7 @@ export default function Pricing() {
                           !plan.isStarter
                             ? "text-indigo-600 dark:text-indigo-400"
                             : "text-gray-900 dark:text-gray-50",
-                          "font-semibold leading-7",
+                          "leading-7 font-semibold",
                         )}
                       >
                         {plan.name}
@@ -516,7 +516,7 @@ export default function Pricing() {
                         colSpan={4}
                         className={cx(
                           sectionIdx === 0 ? "pt-14" : "pt-10",
-                          "border-b border-gray-100 pb-4 text-base font-semibold leading-6 text-gray-900 dark:border-gray-800 dark:text-gray-50",
+                          "border-b border-gray-100 pb-4 text-base leading-6 font-semibold text-gray-900 dark:border-gray-800 dark:text-gray-50",
                         )}
                       >
                         {section.name}
@@ -529,7 +529,7 @@ export default function Pricing() {
                       >
                         <th
                           scope="row"
-                          className="flex items-center gap-2 border-b border-gray-100 py-4 text-sm font-normal leading-6 text-gray-900 dark:border-gray-800 dark:text-gray-50"
+                          className="flex items-center gap-2 border-b border-gray-100 py-4 text-sm leading-6 font-normal text-gray-900 dark:border-gray-800 dark:text-gray-50"
                         >
                           <span>{feature.name}</span>
                           {feature.tooltip ? (
@@ -581,7 +581,7 @@ export default function Pricing() {
                 <tr>
                   <th
                     scope="row"
-                    className="pt-6 text-sm font-normal leading-6 text-gray-900 dark:text-gray-50"
+                    className="pt-6 text-sm leading-6 font-normal text-gray-900 dark:text-gray-50"
                   >
                     <span className="sr-only">Link to activate plan</span>
                   </th>
@@ -591,7 +591,7 @@ export default function Pricing() {
                         <Button
                           variant="light"
                           asChild
-                          className="group bg-transparent px-0 text-base hover:bg-transparent dark:bg-transparent hover:dark:bg-transparent"
+                          className="group bg-transparent px-0 text-base hover:bg-transparent dark:bg-transparent dark:hover:bg-transparent"
                         >
                           <Link href={plan.buttonLink}>
                             {plan.buttonText}
@@ -602,7 +602,7 @@ export default function Pricing() {
                         <Button
                           variant="light"
                           asChild
-                          className="group bg-transparent px-0 text-base text-indigo-600 hover:bg-transparent dark:bg-transparent dark:text-indigo-400 hover:dark:bg-transparent"
+                          className="group bg-transparent px-0 text-base text-indigo-600 hover:bg-transparent dark:bg-transparent dark:text-indigo-400 dark:hover:bg-transparent"
                         >
                           <Link href={plan.buttonLink}>
                             {plan.buttonText}
